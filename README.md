@@ -13,6 +13,8 @@ Key settings include:
 - Qt 6 build enabled.
 - Frontends explicitly set to both `qtwidgets;qtquick`.
 - Examples, tests, docs, and Python bindings disabled for the vendor build.
+- spdlog disabled (`KDDockWidgets_NO_SPDLOG`). Its logger registry outlives the dynamically loaded `rcl_logging_spdlog` and crashes the process on exit.
+- QML module disabled (`KDDockWidgets_QML_MODULE`). QtQuick types are registered by `KDDockWidgets::initFrontend()` and the QML files are served from `qrc:/kddockwidgets/qtquick/views/qml`, identical on all Qt versions. On would only be supported for Qt >=6.8 which would be incompatible with Jazzy.
 
 ## License
 
